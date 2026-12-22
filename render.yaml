@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: crossvoice-voice
+    runtime: node
+    rootDir: voice-site
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: BRIDGE_SECRET
+        sync: false
+      - key: VOICE_RANGE
+        value: "32"
